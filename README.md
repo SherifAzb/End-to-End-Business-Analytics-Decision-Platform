@@ -1,703 +1,246 @@
-# 🛒 Retail Intelligence & Market Basket Analysis Platform
-
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24,30&height=230&section=header&text=Retail%20Intelligence&fontSize=48&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=From%20Retail%20Data%20to%20Intelligent%20Decisions&descSize=18&descAlignY=58" width="100%" alt="Retail Intelligence"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0F766E&height=230&section=header&text=Retail%20Intelligence&fontSize=54&fontColor=ffffff&fontAlignY=38&desc=Market%20Basket%20Analysis%20Platform&descSize=22&descAlignY=60" width="100%" alt="Retail Intelligence"/>
 
-**An End-to-End Data Science & AI Platform for Retail Intelligence**
+<a href="https://github.com/SherifAzb/End-to-End-Business-Analytics-Decision-Platform">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=900&color=4F46E5&center=true&vCenter=true&width=820&lines=From+supermarket+receipts+to+customer+segments;Apriori+rules+that+show+what+is+bought+together;A+shopping+assistant+that+reads+photos+and+chats+in+Arabic+and+English" alt="typing"/>
+</a>
 
-Turning transaction data into customer insights, product relationships, personalized recommendations, and actionable retail decisions.
+<br/>
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Scikit--Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
-![Gemini](https://img.shields.io/badge/Google%20Gemini-Vision-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-Application-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Python](https://img.shields.io/badge/Python-0F766E?style=flat-square&logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-0EA5A4?style=flat-square&logo=scikitlearn&logoColor=white)
+![mlxtend](https://img.shields.io/badge/mlxtend-4F46E5?style=flat-square)
+![Streamlit](https://img.shields.io/badge/Streamlit-6366F1?style=flat-square&logo=streamlit&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini-8B5CF6?style=flat-square&logo=googlegemini&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-F59E0B?style=flat-square&logo=powerbi&logoColor=black)
+![DEPI](https://img.shields.io/badge/DEPI-Digital%20Egypt%20Pioneers-F59E0B?style=flat-square)
+![BFCAI](https://img.shields.io/badge/Made%20by-BFCAI%20Team-0EA5E9?style=flat-square)
+![Last commit](https://img.shields.io/github/last-commit/SherifAzb/End-to-End-Business-Analytics-Decision-Platform?style=flat-square&color=0F766E)
 
-![DEPI](https://img.shields.io/badge/DEPI-Digital%20Egypt%20Pioneers%20Initiative-F0A500?style=for-the-badge)
-![BFCAI](https://img.shields.io/badge/Made%20by-BFCAI%20Team-1F6FEB?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Capstone%20Development-2EA043?style=for-the-badge)
-
-[📊 Analytics](#-project-overview) · [🧠 Machine Learning](#-machine-learning--intelligence) · [🛍️ RetailDeep](#-retaildeep-assistant) · [🏗️ Architecture](#️-system-architecture) · [🚀 Setup](#-getting-started) · [👥 Team](#-team)
+[Overview](#overview) · [Data](#the-data) · [Segmentation](#customer-segments) · [Basket rules](#market-basket-rules) · [RetailDeep](#retaildeep) · [Architecture](#how-it-fits-together) · [Run it](#run-it) · [Team](#-team)
 
 </div>
 
 ---
 
-## 📌 Project Overview
+## Overview
 
-**Retail Intelligence & Market Basket Analysis Platform** is an end-to-end retail analytics and AI solution designed to transform supermarket transaction data into actionable business intelligence.
+A supermarket has years of receipts and few answers. This project reads **814,929 transaction lines** from 136,452 invoices and answers four plain questions:
 
-The project combines data engineering, exploratory analysis, customer segmentation, market basket analysis, recommendation systems, computer vision, and interactive business intelligence dashboards.
+| Question | What we built | Where |
+|:--|:--|:--|
+| Who are our customers? | RFM features and K-Means, 8 named segments | `ML/Final.ipynb` |
+| What is bought together? | Apriori frequent itemsets and association rules | `ML/Final.ipynb` |
+| What should a shopper be offered? | Suggestions, bundles and offers in an app | `deep18/`, [retail-deep](https://github.com/SherifAzb/retail-deep) |
+| How do we look at it all? | EDA notebooks and a Power BI dashboard | `EDA/`, `Analysis/` |
 
-Rather than stopping at descriptive analytics, the platform connects analytical findings to practical retail applications.
+<table>
+<tr>
+<td align="center"><b>814,929</b><br/><sub>transaction lines</sub></td>
+<td align="center"><b>136,452</b><br/><sub>invoices</sub></td>
+<td align="center"><b>7,000</b><br/><sub>customers</sub></td>
+<td align="center"><b>133</b><br/><sub>products</sub></td>
+<td align="center"><b>25</b><br/><sub>stores</sub></td>
+<td align="center"><b>75.1M</b><br/><sub>revenue</sub></td>
+<td align="center"><b>20.1M</b><br/><sub>profit</sub></td>
+</tr>
+</table>
 
-### The platform answers four key business questions:
+<p align="center"><img src="docs/depi_infographic.png" alt="Project infographic" width="100%"/></p>
 
-| Business Question | Solution |
-|:---|:---|
-| Who are our customers? | RFM Analysis & Customer Segmentation |
-| What products are purchased together? | Market Basket Analysis & FP-Growth |
-| What should we recommend to customers? | Hybrid Recommendation System |
-| How can these insights be used in practice? | RetailDeep Assistant & Power BI Dashboard |
-
-### Project Components
-
-| Component | Purpose |
-|:---|:---|
-| **Core Analytics Platform** | Data preparation, EDA, KPIs, and customer intelligence |
-| **Customer Segmentation** | Identifying meaningful customer groups using clustering |
-| **Market Basket Analysis** | Discovering product associations and frequent itemsets |
-| **Hybrid Recommender** | Generating and ranking personalized product recommendations |
-| **RetailDeep Assistant** | Interactive product recognition, bundles, and smart offers |
-| **Power BI Dashboard** | Communicating business insights through interactive reports |
-
----
-
-## 🎯 Project Objectives
-
-1. Build a reproducible data preparation and validation pipeline.
-2. Understand retail performance through exploratory data analysis and business KPIs.
-3. Segment customers using RFM features and clustering techniques.
-4. Discover meaningful product associations using FP-Growth.
-5. Develop and evaluate a hybrid product recommendation system.
-6. Connect analytical outputs to a practical AI-powered retail application.
-7. Build an interactive Power BI dashboard for business stakeholders.
-8. Translate analytical findings into measurable business recommendations.
+> Everything on this page comes from the notebooks and code in this repository, or from the linked RetailDeep repository.
 
 ---
 
-## 📊 Dataset Overview
+## The data
 
-**Dataset:** [Retail Data on Kaggle](https://www.kaggle.com/datasets/tawfiqakram/retail-data) by `tawfiqakram`.
+Retail Data from Kaggle by [`tawfiqakram`](https://www.kaggle.com/datasets/tawfiqakram/retail-data). Supermarket transactions from 1 January 2024 to 31 December 2025, in four tables.
 
-The project uses supermarket-style retail transaction data covering two years of sales activity.
-
-| Attribute | Value |
-|:---|---:|
-| Transaction Lines | ~814,912 |
-| Customers | ~7,000 |
-| Products | 133 |
-| Categories | 13 |
-| Stores | 25 |
-| Time Period | January 2024 – December 2025 |
-| Revenue After Discounts | ~75.1M |
-| Profit | ~20.1M |
-
-*Figures represent the current dataset analysis and may be refined during final validation.*
-
-### Main Data Entities
-
-- **Transactions:** Sales records, quantities, prices, discounts, dates, and customer/product references.
-- **Customers:** Customer attributes and identifiers.
-- **Products:** Product names, categories, and product attributes.
-- **Stores:** Store identifiers and geographical information.
-
----
-
-## 🧹 Data Engineering & Preparation
-
-A structured data preparation workflow was developed to improve data reliability before analysis and modeling.
-
-### Data Quality Checks
-
-- Duplicate transaction detection.
-- Missing key identification and recovery where possible.
-- Invalid quantity and price validation.
-- Discount validation.
-- Inconsistent category and product labels.
-- Mixed date-format handling.
-- Referential integrity checks.
-- Data issues logging and auditing.
-
-### Data Preparation Outputs
-
-- Cleaned transaction data.
-- Validated customer and product references.
-- Customer feature tables.
-- Data quality audit files.
-- Documented cleaning decisions.
-
-The pipeline is designed to maintain reproducibility and traceability across analytical stages.
-
----
-
-## 📈 Exploratory Data Analysis
-
-The EDA stage focuses on understanding overall retail performance and identifying meaningful patterns.
-
-### Business KPIs
-
-- Total Revenue.
-- Total Transactions.
-- Average Order Value (AOV).
-- Average Items per Basket.
-- Discount Share.
-- Profit and Margin.
-- Monthly and Daily Sales Trends.
-- Product and Category Performance.
-- Store and Regional Performance.
-
-### Key Findings
-
-- Champions represent one of the strongest revenue-generating customer segments.
-- At Risk Customers experienced a significant revenue decline between 2024 and 2025.
-- Recent High Spenders showed substantial growth.
-- Frequency and Monetary Value demonstrated a strong positive correlation.
-- Weekday, channel, and region did not show meaningful differences between customer segments in the current analysis.
-
----
-
-## 👥 Customer Segmentation
-
-Customer segmentation identifies groups with similar purchasing behavior to support targeted marketing and retention strategies.
-
-### RFM-Based Feature Engineering
-
-The segmentation process uses customer-level behavioral features, including:
-
-| Feature | Description |
-|:---|:---|
-| Recency | Time since the customer's last purchase |
-| Frequency | Number of purchases |
-| Monetary | Total customer spending |
-| Average Invoice | Average transaction value |
-| Visit Gap | Average time between purchases |
-| Discount Share | Customer discount behavior |
-| Items per Basket | Average purchased items |
-| Tenure | Customer relationship duration |
-
-### Modeling Workflow
-
-1. Build customer-level RFM features.
-2. Apply log transformation to reduce skewness.
-3. Standardize numerical features.
-4. Evaluate clustering configurations.
-5. Apply K-Means clustering.
-6. Profile and interpret resulting segments.
-7. Translate segment behavior into business actions.
-
-**Selected configuration:** K-Means with K = 8.
-
-### Evaluation
-
-- Silhouette Score.
-- Bootstrap Stability using Adjusted Rand Index (ARI).
-- Segment-level behavioral profiling.
-- Business interpretability.
-
-### Expected Business Applications
-
-- Customer retention campaigns.
-- Targeted promotions.
-- VIP customer strategies.
-- Re-engagement campaigns.
-- Customer-specific marketing decisions.
-
----
-
-## 🧠 Machine Learning & Intelligence
-
-This section contains the analytical intelligence powering the recommendation and retail application layers.
-
-### 1. Market Basket Analysis — FP-Growth
-
-The Market Basket Analysis module identifies products frequently purchased together.
-
-**FP-Growth** is used to discover frequent itemsets without generating the large candidate sets associated with traditional Apriori approaches.
-
-#### Workflow
-
-1. Prepare transaction baskets.
-2. Transform basket data into a one-hot encoded representation.
-3. Mine frequent itemsets using FP-Growth.
-4. Generate association rules.
-5. Calculate rule metrics.
-6. Rank and filter meaningful product relationships.
-
-#### Association Rule Metrics
-
-| Metric | Meaning |
-|:---|:---|
-| Support | How frequently an itemset appears in all transactions |
-| Confidence | Probability of purchasing the consequent given the antecedent |
-| Lift | Strength of the association compared with independent purchasing |
-
-#### Outputs
-
-- Frequent itemsets.
-- Association rules.
-- Product relationships.
-- Bundle candidates.
-- Product recommendation datasets.
-
-The resulting product insights are consumed by both the recommendation system and RetailDeep Assistant.
-
-### 2. Hybrid Product Recommendation System
-
-The recommendation system combines multiple recommendation strategies to generate relevant product suggestions.
-
-#### Recommendation Components
-
-| Component | Role |
-|:---|:---|
-| Popularity-Based | Provides a reliable baseline and fallback |
-| Co-occurrence | Identifies products frequently purchased together |
-| Item-Based Collaborative Filtering | Uses item similarity based on customer purchasing behavior |
-| FP-Growth Insights | Provides association-based recommendation signals |
-| LightGBM Re-ranking | Ranks candidate products using learned relevance patterns |
-
-#### Recommendation Workflow
-
-1. Generate candidate products from multiple sources.
-2. Combine candidate recommendation signals.
-3. Apply feature engineering.
-4. Rank candidates using LightGBM.
-5. Return Top-N recommendations.
-6. Exclude products already present in the current basket.
-
-#### Supported Scenarios
-
-- Basket-based recommendations.
-- Customer-history recommendations.
-- Segment-aware recommendations.
-- Cold-start fallback using popularity and available product signals.
-
-#### Evaluation Strategy
-
-The system uses **time-based evaluation** to simulate real-world recommendation scenarios.
-
-- Train using historical transactions.
-- Validate using a later time period.
-- Test using an unseen future period.
-- Prevent information leakage from future transactions.
-- Compare performance against a popularity baseline.
-
-**Evaluation Metrics:**
-
-- Hit@K.
-- Precision@K.
-- Recall@K.
-- NDCG@K.
-
-Target improvements are defined against the popularity baseline and will be reported using actual evaluation results.
-
----
-
-## 🛍️ RetailDeep Assistant
+| Table | Main fields |
+|:--|:--|
+| transactions | line, invoice, customer, date, product, quantity, price, discount, store, payment method, channel |
+| customers | city, age group, gender, join date, loyalty member, preferred payment |
+| products | name, category, brand, cost and list price, perishable flag |
+| stores | name, city, area, region, size class, opening date |
 
 <details>
-<summary><b>Explore the interactive AI-powered retail application</b></summary>
+<summary><b>Numbers from the EDA notebook</b></summary>
 
-**RetailDeep Assistant** is the application layer of the platform. It transforms product intelligence and market basket insights into a practical shopping experience.
+| Measure | Value |
+|:--|--:|
+| Revenue after discounts | 75,143,797 |
+| Profit | 20,102,542 (margin 26.8%) |
+| Discount share of gross sales | 3.4% |
+| Average invoice | 551 (median 456) |
+| Lines and items per invoice | 6.0 and 12.7 |
+| Product categories | 13 |
+| Revenue 2024 / 2025 | 37.69M / 37.46M |
 
-It connects product recognition with product relationships, smart bundles, and conditional personalized offers.
-
-**Technology:** Streamlit · Gemini Vision · Pandas · Python
-
-### Main Features
-
-| Feature | Description |
-|:---|:---|
-| Product Selection | Search and select products manually without an API call |
-| Camera Recognition | Recognize products using Gemini Vision |
-| Image Upload | Identify products from uploaded images |
-| Bought Together | Display frequently associated products |
-| Smart Bundles | Present product bundles with regular price, offer price, and savings |
-| Just-for-you Offers | Suggest one related product with a conditional discount |
-| Category Insights | Show product ranking and alternative products |
-
-### Product Recognition
-
-The application accepts a camera image or uploaded photo and uses Gemini Vision to identify the nearest catalogue product.
-
-The recognition workflow includes:
-
-- Catalogue matching.
-- Confidence-based decision handling.
-- Bounding-box visualization.
-- Fast-model-first execution with a stronger-model fallback.
-- Cached recognition results.
-
-Low-confidence or unclear recognition results are not presented as confirmed product matches.
-
-### Smart Bundles
-
-The application uses prepared product relationships and pricing information to generate bundle suggestions.
-
-Bundles can include:
-
-- Product combinations.
-- Regular bundle price.
-- Offer price.
-- Customer savings.
-
-Suggested discounts are based on historical discount behavior in the dataset.
-
-### The Just-for-you Hook
-
-When a strong bundle is unavailable, the application provides an alternative personalized offer.
-
-1. Identify related product groups.
-2. Exclude near-duplicate products.
-3. Rank candidates using relatedness and popularity.
-4. Display the top three alternatives.
-5. Allow the shopper to select one product.
-6. Apply a conditional discount when purchased with the original product.
-
-This approach encourages larger baskets while keeping the discount configurable.
-
-### Application Details
-
-- Arabic RTL interface.
-- Dark and light friendly cards.
-- Product images with emoji fallback.
-- One-hour recognition cache.
-- Manual selection mode without Gemini API usage.
-
-**Repository:** RetailDeep Assistant application files are maintained within the project repository.
+`EDA/EDA.ipynb` also checks missing values, duplicates and orphan product ids, looks at product concentration, channels, payment methods, customer spend (top 10% and 20%), customers who bought once or went quiet for 90 and 180 days, and product pairs by support and lift.
 
 </details>
 
 ---
 
-## 🏗️ System Architecture
+## Customer segments
 
-The platform follows a modular architecture that separates data processing, machine learning, application logic, and business intelligence.
+`ML/Final.ipynb`
+
+1. Build Recency (days since last purchase), Frequency (distinct invoices) and Monetary (sum of cost price) per customer.
+2. Apply `log1p` and `StandardScaler`.
+3. Check K with the elbow method.
+4. Fit **K-Means, K = 8** (`random_state=42`, `n_init=10`) and view it in 2D with PCA.
 
 ```mermaid
-flowchart TD
-    A[Raw Retail Data] --> B[Data Ingestion & SQL]
-    B --> C[Cleaning & Validation]
-    C --> D[Clean Transaction Data]
-
-    D --> E[Exploratory Data Analysis]
-    D --> F[RFM Feature Engineering]
-    D --> G[Market Basket Preparation]
-
-    F --> H[Customer Segmentation]
-    G --> I[FP-Growth]
-    D --> J[Hybrid Recommendation System]
-
-    I --> J
-    H --> J
-
-    I --> K[Product Insights & Bundle Data]
-    J --> L[Recommendation Outputs]
-
-    K --> M[RetailDeep Assistant]
-    L --> N[Recommendation Insights]
-
-    M --> O[Product Recognition & Smart Offers]
-    E --> P[Power BI Dashboard]
-    H --> P
-    I --> P
-    J --> P
-
-    O --> Q[Actionable Retail Decisions]
-    P --> Q
+pie showData
+    title Customers per segment
+    "Loyal" : 1335
+    "Valuable" : 1049
+    "At Risk" : 1026
+    "Potential Loyal" : 979
+    "Hibernating" : 864
+    "Champions" : 764
+    "Recent High Spenders" : 700
+    "Lost" : 283
 ```
 
-### Architecture Layers
+| Cluster | Segment | Customers |
+|:--:|:--|--:|
+| 0 | Recent High Spenders | 700 |
+| 1 | Valuable Customers | 1,049 |
+| 2 | At Risk Customers | 1,026 |
+| 3 | Champions | 764 |
+| 4 | Hibernating Customers | 864 |
+| 5 | Lost Customers | 283 |
+| 6 | Loyal Customers | 1,335 |
+| 7 | Potential Loyal Customers | 979 |
 
-| Layer | Responsibility |
-|:---|:---|
-| Data Layer | Raw transactions, customers, products, and stores |
-| Processing Layer | Cleaning, validation, and feature engineering |
-| Analytics Layer | EDA, KPIs, and customer profiling |
-| Intelligence Layer | Clustering, FP-Growth, and hybrid recommendations |
-| Application Layer | RetailDeep Assistant |
-| Visualization Layer | Power BI dashboards |
-| Business Layer | Offers, bundles, and actionable recommendations |
-
-### How the Two Repositories Work Together
-
-The main platform produces analytical outputs, while RetailDeep consumes prepared product insights to serve an interactive user experience.
-
-- **Main Platform:** Data engineering, customer intelligence, FP-Growth, recommendation modeling, and BI.
-- **RetailDeep Assistant:** Product recognition, catalogue matching, frequently bought together, bundles, and conditional offers.
+`EDA/Analysis_After_ML.ipynb` and `Analysis/insights and visualization.ipynb` then profile each segment (age group, category, month, last quarter, store size).
 
 ---
 
-## 📊 Power BI Dashboard
+## Market basket rules
 
-The dashboard is designed to communicate business insights through a structured star schema.
+`ML/Final.ipynb`, with `mlxtend`.
 
-### Data Model
+1. One basket per invoice, products as 0/1 columns.
+2. **Apriori** with `min_support = 0.01` finds 157 frequent itemsets.
+3. `association_rules` with confidence of at least 0.3, sorted by lift.
 
-- FactSales
-- DimCustomer
-- DimProduct
-- DimStore
-- Calendar
+| Basket | Support |
+|:--|--:|
+| Baladi Bread + Eggs + Milk | 8.0% |
+| Cooking Oil + Rice + Chicken | 5.4% |
+| Tomato Sauce + Pasta | 4.9% |
+| Diapers + Baby Wipes | 3.0% |
+| Shampoo + Hair Conditioner | 2.3% |
+| Dish Soap + Sponges | 1.9% |
 
-### Dashboard Pages
+Support is the share of invoices that contain the basket. The suggestions, bundles and offers that RetailDeep shows are saved as CSV files (`product_recommendations.csv`, `product_bundles.csv`, `product_offers.csv`).
+
+---
+
+## RetailDeep
+
+A Streamlit app with an Arabic right-to-left interface. Live app: [https://retail-deep-dtsqqqgs7tjwhargz4cccz.streamlit.app/](https://retail-deep-dtsqqqgs7tjwhargz4cccz.streamlit.app/).
+Code: `deep18/` here, newest version in the [retail-deep](https://github.com/SherifAzb/retail-deep) repository.
+
+| Mode | What happens |
+|:--|:--|
+| Pick from a list | Choose a category and a product. No API call. |
+| Camera | Photograph a product. Gemini Vision matches it to the catalogue. |
+| Upload | Same matching from a saved photo. |
+| Assistant | Chat in Arabic or English. Text, a photo or a voice question. (retail-deep repository) |
+
+After a product is chosen the app shows what is bought together (rule confidence of at least 0.20), bundles with regular price, offer price and discount, a just-for-you offer when no bundle exists, and the product's rank in its category with alternatives.
+
+<details>
+<summary><b>How recognition and the assistant work</b></summary>
+
+- The vision model returns a catalogue product, a confidence score and a bounding box. A fast Gemini model runs first, a stronger one is the fallback, and anything under 0.5 confidence is not shown as a match. Results are cached for one hour.
+- The assistant uses Gemini with tool calling. Prices, totals, bundles and percentages come from tools that read the CSV files, so the model does not make numbers up. Usage limits protect the API quota. See `README_CHAT.md` in the retail-deep repository.
+
+</details>
+
+---
+
+## Power BI dashboard
+
+The team also built a Power BI dashboard on this data. The Power BI file is not stored in this repository.
 
 | Page | Focus |
-|:---|:---|
-| Overview | Overall retail performance |
-| Customer Segments | Customer behavior and segment profiles |
-| Products | Product and category performance |
-| Stores & Channels | Geographical and channel analysis |
-| Discounts & Demographics | Discount behavior and customer characteristics |
-
-### Dashboard Capabilities
-
-- Interactive date and category filters.
-- Store and segment analysis.
-- KPI cards and trend visualizations.
-- Product performance comparisons.
-- Customer segmentation insights.
-- Exportable business insights.
+|:--|:--|
+| Executive Overview | Overall retail performance |
+| Customer Segments | Customer segments |
+| Products | Product performance |
+| Stores | Store performance |
+| Discounts | Discount behaviour |
 
 ---
 
-## 💡 Business Recommendations
+## How it fits together
 
-The platform is designed to support decisions such as:
+```mermaid
+flowchart LR
+    A[Raw CSV tables] --> B[Cleaning checks and EDA]
+    B --> C[RFM features] --> D[K-Means, K = 8] --> G[Segment analysis]
+    B --> E[Invoice x product matrix] --> F[Apriori rules] --> H[Suggestions, bundles, offers]
+    H --> I[RetailDeep app]
+    J[Gemini Vision] --> I
+    K[Gemini assistant with data tools] --> I
+    B --> L[Power BI dashboard]
+    D --> L
+```
 
-| Insight | Potential Action | Business Goal |
-|:---|:---|:---|
-| High-value loyal customers | VIP rewards and exclusive offers | Retention |
-| Declining At Risk segment | Targeted win-back campaigns | Reduce churn |
-| Strong product associations | Bundle promotions | Increase basket size |
-| Popular related products | Cross-selling offers | Increase revenue |
-| Recent high spenders | Personalized engagement | Improve loyalty |
-| Low-performing products | Review pricing and promotions | Improve performance |
-
----
-
-## 📏 Evaluation & Success Criteria
-
-The project uses measurable criteria to assess data quality, model performance, and business usability.
-
-| Area | Evaluation |
-|:---|:---|
-| Data Quality | Completeness, duplicates, validation, and issues logging |
-| Segmentation | Silhouette Score and bootstrap stability |
-| Association Rules | Support, Confidence, Lift, and manual review |
-| Recommendation | Hit@K, Precision@K, Recall@K, NDCG@K |
-| Recommendation Baseline | Comparison against popularity-based recommendations |
-| Dashboard | Rendering performance and stakeholder usability |
-| Application | Recognition handling and recommendation workflow |
-
-Performance targets are treated as evaluation goals, not achieved results, until supported by measured outputs.
+**Stack:** Python, pandas, NumPy, scikit-learn, mlxtend, matplotlib, seaborn, Plotly, Jupyter, Streamlit, google-genai, Pillow, Pydantic, Power BI, Git and GitHub.
 
 ---
 
-## 🧰 Technology Stack
-
-### Data Science & Analytics
-
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Matplotlib
-- Jupyter Notebook
-
-### Machine Learning
-
-- K-Means Clustering
-- RFM Analysis
-- FP-Growth
-- Association Rules
-- Collaborative Filtering
-- Cosine Similarity
-- LightGBM
-
-### AI Application
-
-- Streamlit
-- Google Gemini Vision API
-- Pillow
-- Pydantic
-
-### Data & Storage
-
-- SQL
-- SQLite / PostgreSQL
-- CSV
-- Parquet
-
-### Business Intelligence
-
-- Power BI
-- DAX
-- Power Query
-- Star Schema
-
-### Development & Collaboration
-
-- Git
-- GitHub
-- Jupyter
-- VS Code
-
----
-
-## 📁 Project Structure
+## Repository map
 
 ```text
 .
-├── README.md
-│
-├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── features/
-│
-├── docs/
-│   ├── EDA_Report.pdf
-│   ├── ML_Handoff.pdf
-│   └── ...
-│
-├── notebooks/
-│   ├── EDA.ipynb
-│   ├── Final.ipynb
-│   └── EDA_After_ML.ipynb
-│
-├── sql/
-│
-├── src/
-│   ├── data/
-│   ├── features/
-│   ├── segmentation/
-│   ├── market_basket/
-│   ├── recommender/
-│   └── evaluation/
-│
-├── RetailDeep/
-│   ├── app.py
-│   ├── matcher.py
-│   ├── recommend.py
-│   ├── related.py
-│   ├── build_catalog.py
-│   ├── build_bundles.py
-│   ├── products_catalog.csv
-│   ├── product_bundles.csv
-│   ├── product_recommendations.csv
-│   ├── product_offers.csv
-│   ├── images/
-│   └── requirements.txt
-│
-├── dashboard/
-│   └── PowerBI_README.md
-│
-├── tests/
-│
-└── requirements.txt
+├── EDA/        EDA.ipynb, Analysis_After_ML.ipynb, EDA write-up (PDF)
+├── ML/         Final.ipynb  (RFM, K-Means, Apriori)
+├── Analysis/   insights and visualization.ipynb
+├── deep18/     RetailDeep app, catalogue and suggestion CSVs
+├── deep(16-11)/  earlier RetailDeep snapshot
+└── docs/       planning document and presentation (PDF)
 ```
-
-*Illustrative structure: directory names should be aligned with the actual repository layout.*
 
 ---
 
-## 🚀 Getting Started
-
-### 1. Clone the repository
+## Run it
 
 ```bash
 git clone https://github.com/SherifAzb/End-to-End-Business-Analytics-Decision-Platform.git
-
 cd End-to-End-Business-Analytics-Decision-Platform
+pip install pandas numpy scikit-learn mlxtend matplotlib seaborn plotly jupyter
 ```
 
-### 2. Create a virtual environment
+Open the notebooks in this order: `EDA/EDA.ipynb`, `ML/Final.ipynb`, `EDA/Analysis_After_ML.ipynb`, `Analysis/insights and visualization.ipynb`. They read the cleaned CSV files from a local folder, so change the paths at the top of each notebook.
 
 ```bash
-python -m venv .venv
-```
-
-**Windows:**
-
-```powershell
-.venv\Scripts\activate
-```
-
-**Linux / macOS:**
-
-```bash
-source .venv/bin/activate
-```
-
-### 3. Install dependencies
-
-```bash
+cd deep18
 pip install -r requirements.txt
-```
-
-### 4. Explore the analytical notebooks
-
-Start with the EDA notebook, then explore the customer segmentation and post-ML analysis notebooks.
-
-### 5. Run RetailDeep Assistant
-
-Navigate to the actual RetailDeep application directory, install its dependencies, configure the Gemini API key, and launch:
-
-```bash
 streamlit run app.py
 ```
 
-The manual product-selection mode does not require Gemini. Camera and image-upload recognition require a configured Gemini API key.
-
-**Security:** Never commit API keys or secret files to GitHub.
+Picking a product from the list needs no key. Camera and upload recognition need a `GEMINI_API_KEY`. Never commit keys to GitHub.
 
 ---
 
-## 📍 Current Project Progress
+## Scope
 
-| Module | Status |
-|:---|:---:|
-| Data Audit & Cleaning | ✅ Done |
-| Exploratory Data Analysis | ✅ Done |
-| RFM Feature Engineering | ✅ Done |
-| Customer Segmentation (K-Means, K=8) | ✅ Done |
-| Post-ML Segment Profiling | ✅ Done |
-| Market Basket EDA | ✅ Done |
-| Full FP-Growth Module | ✅ Done |
-| Hybrid Recommender | ✅ Done |
-| Time-Based Recommendation Evaluation | ✅ Done |
-| RetailDeep Assistant Prototype | ✅ Prototype |
-| Power BI Dashboard | 🔄 In Progress |
-| Final Integration & QA | ⏳ Pending |
-| Final Report & Presentation | ⏳ Pending |
+Built: EDA, RFM segmentation, Apriori rules, the RetailDeep app and assistant, the Power BI dashboard. Not part of this project: a trained recommendation model, a SQL database, and recommendation accuracy metrics such as Hit@K.
 
----
+Only anonymised identifiers are used. Photos sent to the app are processed by Google Gemini under the provider's policies.
 
-## 🗓️ Project Methodology
-
-The project follows the **CRISP-DM** methodology:
-
-1. Business Understanding.
-2. Data Understanding.
-3. Data Preparation.
-4. Modeling.
-5. Evaluation.
-6. Deployment and Business Communication.
-
-The team uses modular development, Git branches, peer review, documented handoffs, and regular progress reviews.
-
----
-
-## 🔐 Data Privacy & Responsible AI
-
-- Customer identifiers are treated as analytical identifiers.
-- Personal information is not intended for public exposure.
-- API keys and credentials must remain outside version control.
-- Product recognition uses catalogue matching and confidence-based handling.
-- Unclear recognition results should not be presented as confirmed matches.
-- Third-party AI services may process uploaded images according to their provider policies.
-
----
-
-## 🔗 Project Resources
-
-| Resource | Link |
-|:---|:---|
-| Main Repository | [End-to-End Business Analytics Decision Platform](https://github.com/SherifAzb/End-to-End-Business-Analytics-Decision-Platform) |
-| Dataset | [Retail Data – Kaggle](https://www.kaggle.com/datasets/tawfiqakram/retail-data) |
-| Program | DEPI – Digital Egypt Pioneers Initiative |
+| | |
+|:--|:--|
+| Dataset | [Retail Data on Kaggle](https://www.kaggle.com/datasets/tawfiqakram/retail-data) |
+| Program | DEPI, Digital Egypt Pioneers Initiative |
 | Supervisor | Sara Ashraf |
 
 ---
