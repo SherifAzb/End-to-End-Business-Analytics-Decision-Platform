@@ -47,8 +47,6 @@ A supermarket has years of receipts and few answers. This project reads **814,92
 </tr>
 </table>
 
-<p align="center"><img src="docs/depi_infographic.png" alt="Project infographic" width="100%"/></p>
-
 > Everything on this page comes from the notebooks and code in this repository, or from the linked RetailDeep repository.
 
 ---
