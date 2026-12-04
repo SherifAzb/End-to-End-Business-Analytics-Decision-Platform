@@ -55,7 +55,7 @@ A supermarket has years of receipts and few answers. This project reads **814,92
 
 ## The data
 
-Retail Data from Kaggle by [`tawfiqakram`](https://www.kaggle.com/datasets/tawfiqakram/retail-data). Supermarket transactions from 1 January 2024 to 31 December 2025, in four tables.
+Retail Data from Kaggle (https://www.kaggle.com/datasets/tawfiqakram/retail-data). Supermarket transactions from 1 January 2024 to 31 December 2025, in four tables.
 
 | Table | Main fields |
 |:--|:--|
