@@ -1,5 +1,0 @@
-streamlit
-pandas
-pillow
-pydantic
-google-genai
