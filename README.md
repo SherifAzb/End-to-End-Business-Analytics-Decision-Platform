@@ -30,7 +30,7 @@ A supermarket has years of receipts and few answers. This project reads **814,92
 
 | Question | What we built | Where |
 |:--|:--|:--|
-| Who are our customers? | RFM features and K-Means, 8 named segments | `ML/Final.ipynb` |
+| Who are our customers? | RFM features and K-Means, 3 named segments | `ML/Final.ipynb` |
 | What is bought together? | Apriori frequent itemsets and association rules | `ML/Final.ipynb` |
 | What should a shopper be offered? | Suggestions, bundles and offers in an app | `deep18/`, [retail-deep](https://github.com/SherifAzb/retail-deep) |
 | How do we look at it all? | EDA notebooks and a Power BI dashboard | `EDA/`, `Analysis/` |
@@ -90,31 +90,24 @@ Retail Data from Kaggle (https://www.kaggle.com/datasets/tawfiqakram/retail-data
 1. Build Recency (days since last purchase), Frequency (distinct invoices) and Monetary (sum of cost price) per customer.
 2. Apply `log1p` and `StandardScaler`.
 3. Check K with the elbow method.
-4. Fit **K-Means, K = 8** (`random_state=42`, `n_init=10`) and view it in 2D with PCA.
+4. Fit **K-Means, K = 3** (`random_state=42`, `n_init=10`) and view it in 2D with PCA.
+5. Rank the clusters by customer value (`-Recency + Frequency + Monetary` on the scaled centres) and name them.
 
 ```mermaid
 pie showData
     title Customers per segment
-    "Loyal" : 1335
-    "Valuable" : 1049
-    "At Risk" : 1026
-    "Potential Loyal" : 979
-    "Hibernating" : 864
-    "Champions" : 764
-    "Recent High Spenders" : 700
-    "Lost" : 283
+    "Champions" : 2980
+    "At Risk Customers" : 2149
+    "Potential Loyalists" : 1871
 ```
 
-| Cluster | Segment | Customers |
-|:--:|:--|--:|
-| 0 | Recent High Spenders | 700 |
-| 1 | Valuable Customers | 1,049 |
-| 2 | At Risk Customers | 1,026 |
-| 3 | Champions | 764 |
-| 4 | Hibernating Customers | 864 |
-| 5 | Lost Customers | 283 |
-| 6 | Loyal Customers | 1,335 |
-| 7 | Potential Loyal Customers | 979 |
+| Cluster | Segment | Customers | Share of revenue |
+|:--:|:--|--:|--:|
+| 2 | Champions | 2,980 | 83.1% |
+| 1 | Potential Loyalists | 1,871 | 9.3% |
+| 0 | At Risk Customers | 2,149 | 7.6% |
+
+Three segments on 7,000 customers and 75.14M of revenue: Champions are 42.6% of the customers and 83.1% of the revenue.
 
 `EDA/Analysis_After_ML.ipynb` and `Analysis/insights and visualization.ipynb` then profile each segment (age group, category, month, last quarter, store size).
 
@@ -184,7 +177,7 @@ The team also built a Power BI dashboard on this data. The Power BI file is not 
 ```mermaid
 flowchart LR
     A[Raw CSV tables] --> B[Cleaning checks and EDA]
-    B --> C[RFM features] --> D[K-Means, K = 8] --> G[Segment analysis]
+    B --> C[RFM features] --> D[K-Means, K = 3] --> G[Segment analysis]
     B --> E[Invoice x product matrix] --> F[Apriori rules] --> H[Suggestions, bundles, offers]
     H --> I[RetailDeep app]
     J[Gemini Vision] --> I
@@ -272,4 +265,3 @@ Only anonymised identifiers are used. Photos sent to the app are processed by Go
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24,30&height=120&section=footer" width="100%" alt="Footer"/>
 
 </div>
-
